@@ -212,7 +212,7 @@ Point `makgrillsmobile.com` to your Home Assistant IP on your router. The Pellet
 
 **Example (TP-Link Omada / ER8411):**
 - Go to your router's DNS settings
-- Add a static DNS entry: `makgrillsmobile.com` → `192.168.1.200` (your HA IP)
+- Add a static DNS entry: `makgrillsmobile.com` → `192.168.0.20` (your HA IP)
 
 **Example (Pi-hole / AdGuard Home):**
 - Add a DNS rewrite: `makgrillsmobile.com` → your HA IP
@@ -225,8 +225,8 @@ Home Assistant only listens to your grill, so it needs the grill's address on yo
 
 1. Turn the grill on so it joins your Wi-Fi
 2. Open your router's app or web page and find the list of connected devices. Depending on the brand it's called **Clients**, **Connected devices**, **Attached devices** or **DHCP leases**
-3. Look for a device named **MAK-WiFi** followed by letters and numbers (for example `MAK-WiFiCD240B`)
-4. Write down its IP address (for example `192.168.1.55`)
+3. Look for a device named **MAK-WiFi** followed by letters and numbers (for example `MAK-WiFiAB12CD`)
+4. Write down its IP address (for example `192.168.0.60`)
 
 **Make the address permanent.** Routers can hand out a different address later, and the grill would then be ignored. In the same router screen, open the grill and choose **Reserve IP**, **Fixed IP address**, **Static lease** or **DHCP reservation** (the wording varies). For example, on TP-Link Omada: **Clients → MAK-WiFi… → Config → Use Fixed IP Address**.
 
@@ -244,7 +244,7 @@ To change the address later: **Settings → Devices & Services → MAK Grill →
 Version 1.4.0 needs the grill's IP address, which older versions never asked for. After you update and restart, Home Assistant shows a repair notice and ignores the grill until you add the address:
 
 1. Find the grill's IP address (step 2 above)
-   - Shortcut: turn the grill on, then open **Settings → System → Logs** and search for `mak_grill`. A line like *Refused a POST to /GrillService/Service from 192.168.1.55* shows the grill's address
+   - Shortcut: turn the grill on, then open **Settings → System → Logs** and search for `mak_grill`. A line like *Refused a POST to /GrillService/Service from 192.168.0.60* shows the grill's address
 2. Go to **Settings → Devices & Services → MAK Grill → ⋮ (three dots) → Reconfigure**
 3. Enter the address and click **Submit**. The repair notice goes away and the grill connects on its next update, within a few seconds
 
