@@ -95,6 +95,13 @@ class GrillCoordinator:
         )
 
     @callback
+    def cancel_timeout_check(self) -> None:
+        """Cancel any pending silence-timeout callback (e.g. on entry unload)."""
+        if self._timeout_unsub is not None:
+            self._timeout_unsub()
+            self._timeout_unsub = None
+
+    @callback
     def _timeout_expired(self, _now) -> None:
         self._timeout_unsub = None
         self._notify_listeners()
